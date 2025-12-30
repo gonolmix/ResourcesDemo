@@ -1,0 +1,36 @@
+﻿@model IEnumerable<Company.Resources.Core.DTO.GostDto>
+
+@{
+    ViewData["Title"] = "Фильтр ГОСТов";
+}
+
+<h1>Фильтр ГОСТов</h1>
+
+<form method="get" asp-action="FilteredGosts">
+    <div class="form-group">
+        <label>Название ГОСТа:</label>
+        <input type="text" name="gostName" class="form-control" style="width:300px;" />
+    </div>
+
+    <button class="btn btn-primary mt-3">Фильтровать</button>
+</form>
+
+<hr />
+
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>Название</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+            </tr>
+        }
+    </tbody>
+</table>
+

@@ -1,0 +1,169 @@
+﻿@model Company.Resources.Web.Models.PaginatedList<Company.Resources.Core.DTO.UserWithRolesDto>
+<style>
+    h1 {
+        text-align: center;
+    }
+
+    </style>
+<hr>
+<h1 >Управление Пользователями</h1>
+<hr>
+                <div class="d-flex justify-content-start mb-3 gap-3">
+                    <p class="text-decoration-underline">Добавление новой учётной записи приложения:</p>
+                    <a asp-action="Create" class="btn btn-primary">
+                        Создать пользователя
+                    </a>
+                </div>
+<div class="card shadow-sm mt-3">
+    <div class="card-body">
+        <table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Имя пользователя</th>
+            <th>Администратор</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var u in Model)
+    {
+        <tr>
+            <td>@u.Email</td>
+            <td>@u.UserName</td>
+                @if (u.Roles.Contains("Admin"))
+                    {
+                        <td>Да</td>
+                    }
+                else
+                {
+                    <td>Нет</td>
+                }
+            <td>
+                @if(!u.Roles.Contains("Admin")){
+                <a class="btn btn-success btn-sm"
+                   asp-controller="Admin"
+                   asp-action="AddToAdmin"
+                   asp-route-id="@u.Id">Сделать Администратором</a>
+                    }
+                    @if (u.Roles.Contains("Admin")) { 
+                <a class="btn btn-danger btn-sm"
+                   asp-controller="Admin"
+                   asp-action="RemoveFromAdmin"
+                   asp-route-id="@u.Id">Убрать Права Администратора</a>
+                    }
+            </td>
+                        <td>
+                            <a asp-action="Edit"
+                               asp-route-id="@u.Id"
+                               class="btn btn-warning btn-sm me-1">
+                                Редактировать
+                            </a>
+
+                            <button type="button"
+                                    class="btn btn-danger btn-sm"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#deleteUserModal"
+                                    data-id="@u.Id"
+                                    data-email="@u.Email">
+                                Удалить
+                            </button>
+
+                        </td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div>
+</div>
+@{
+    var pages = Model.GetPageNumbers();
+}
+
+<nav aria-label="Page navigation">
+    <ul class="pagination justify-content-center">
+        <li class="page-item @(Model.PageIndex == 1 ? "disabled" : "")">
+            <a class="page-link" asp-route-pageNumber="1">Начало</a>
+        </li>
+
+        <li class="page-item @(Model.HasPreviousPage ? "" : "disabled")">
+            <a class="page-link" asp-route-pageNumber="@(Model.PageIndex - 1)">‹</a>
+        </li>
+
+        @foreach (var p in pages)
+        {
+            if (p == -1)
+            {
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+            }
+            else
+            {
+                <li class="page-item @(p == Model.PageIndex ? "active" : "")">
+                    <a class="page-link" asp-route-pageNumber="@p">@p</a>
+                </li>
+            }
+        }
+
+        <li class="page-item @(Model.HasNextPage ? "" : "disabled")">
+            <a class="page-link" asp-route-pageNumber="@(Model.PageIndex + 1)">›</a>
+        </li>
+        <li class="page-item @(Model.PageIndex == Model.TotalPages ? "disabled" : "")">
+            <a class="page-link" asp-route-pageNumber="@Model.TotalPages">Конец</a>
+        </li>
+    </ul>
+</nav>
+
+<div class="modal fade" id="deleteUserModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Подтверждение удаления</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <p>Вы действительно хотите удалить пользователя:</p>
+                <div class="alert alert-danger">
+                    <strong id="deleteUserEmail"></strong>
+                </div>
+                <p class="text-muted mb-0">
+                    Действие необратимо.
+                </p>
+            </div>
+
+            <div class="modal-footer">
+                <form method="post" asp-action="Delete" id="deleteUserForm">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" id="deleteUserId" />
+                    <button type="submit" class="btn btn-danger">
+                        Удалить
+                    </button>
+                </form>
+                <button class="btn btn-secondary" data-bs-dismiss="modal">
+                    Отмена
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const deleteModal = document.getElementById('deleteUserModal');
+
+        deleteModal.addEventListener('show.bs.modal', function (event) {
+            const button = event.relatedTarget;
+
+            const userId = button.getAttribute('data-id');
+            const email = button.getAttribute('data-email');
+
+            document.getElementById('deleteUserId').value = userId;
+            document.getElementById('deleteUserEmail').textContent = email;
+        });
+    </script>
+}
+
+
+

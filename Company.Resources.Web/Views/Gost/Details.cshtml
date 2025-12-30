@@ -1,0 +1,15 @@
+﻿@model Company.Resources.Core.DTO.GostDto
+
+@{
+    ViewData["Title"] = "Детали ГОСТа";
+}
+
+<h1>Детали ГОСТа</h1>
+
+<div class="card p-3">
+    <p><strong>ID:</strong> @Model.GostId</p>
+    <p><strong>Название:</strong> @Model.Name</p>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.GostId" class="btn btn-primary">Редактировать</a>
+<a asp-action="Index" class="btn btn-secondary">Назад</a>

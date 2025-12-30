@@ -1,0 +1,45 @@
+﻿@model Company.Resources.Core.DTO.UpdateResourceDto
+
+@{
+    ViewData["Title"] = "Редактировать ресурс";
+}
+
+<h1>Редактировать ресурс</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label>Наименование</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>ГОСТ</label>
+        <select asp-for="GostId" class="form-control">
+            @foreach (var g in (IEnumerable<Company.Resources.Core.DTO.GostDto>)ViewBag.Gosts)
+            {
+                <option value="@g.GostId" selected="@(g.GostId == Model.GostId)">
+                    @g.Name
+                </option>
+            }
+        </select>
+        <span asp-validation-for="GostId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Характеристики</label>
+        <input asp-for="Characteristics" class="form-control" />
+        <span asp-validation-for="Characteristics" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Ед. изм.</label>
+        <input asp-for="Unit" class="form-control" />
+        <span asp-validation-for="Unit" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Сохранить</button>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Назад</a>
+</form>

@@ -1,0 +1,142 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using Company.Resources.Web.Areas.Identity.Data
+@inject SignInManager<CompanyResourcesWebUser> SignInManager
+
+@{
+    ViewData["Title"] = "Главная";
+    bool isAuth = SignInManager.IsSignedIn(User);
+}
+
+<style>
+    .hero-wrapper {
+        min-height: calc(100vh - 70px); 
+        padding-top: 20px;
+        padding-bottom: 60px;
+        display: flex;
+        align-items: flex-start; 
+    }
+
+    .hero-content {
+        max-width: 900px;
+        margin: auto;
+    }
+
+    .justified {
+        text-align: justify;
+        text-justify: inter-word;
+    }
+
+    .action-list {
+        list-style: none;
+        padding: 0;
+    }
+
+    .action-item {
+        padding: 18px 22px;
+        border: 1px solid #e1e1e1;
+        border-radius: 8px;
+        margin-bottom: 16px;
+        transition: background-color 0.15s, border-color 0.15s;
+    }
+
+        .action-item:hover {
+            background-color: #f8f9fa;
+            border-color: #bfc3c7;
+        }
+
+    .action-item-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 6px;
+    }
+
+    .action-item-desc {
+        margin-bottom: 10px;
+        color: #555;
+    }
+</style>
+
+<div class="hero-wrapper">
+    <div class="hero-content">
+
+        <h1 class="text-center mb-4">
+            Добро пожаловать в систему управления ресурсами
+        </h1>
+
+        @if (!isAuth)
+        {
+            <p class="fs-5 justified">
+                Этот веб-сервис предназначен для управления ресурсами, поставщиками, контрактами,
+                движением материалов и планами поставок. Авторизованные сотрудники могут работать
+                с данными, а администраторы имеют доступ к управлению пользователями и их ролями.
+                Система обеспечивает прозрачность процессов, удобство работы и оптимизацию деятельности предприятия.
+            </p>
+
+            <div class="text-center mt-4">
+                <a asp-area="Identity" asp-page="/Account/Login"
+                   class="btn btn-primary btn-lg me-3">
+                    Войти
+                </a>
+
+                <a asp-area="Identity" asp-page="/Account/Register"
+                   class="btn btn-outline-primary btn-lg">
+                    Зарегистрироваться
+                </a>
+            </div>
+        }
+        else
+        {
+            <h3 class="mb-4 text-center">С чего хотите начать?</h3>
+
+            <ul class="action-list">
+
+
+                <li class="action-item">
+                    <div class="action-item-title">Ресурсы</div>
+                    <div class="action-item-desc">
+                        Полный перечень ресурсов, их характеристики и наличие.
+                    </div>
+                    <a asp-controller="Resource" asp-action="Index" class="btn btn-outline-primary">
+                        Управление ресурсами
+                    </a>
+                </li>
+
+
+                <li class="action-item">
+                    <div class="action-item-title">Движение ресурсов</div>
+                    <div class="action-item-desc">
+                        История движения, списания и перемещения ресурсов.
+                    </div>
+                    <a asp-controller="ResourceFlow" asp-action="Index" class="btn btn-outline-primary">
+                        История движения
+                    </a>
+                </li>
+
+                <li class="action-item">
+                    <div class="action-item-title">ГОСТЫ</div>
+                    <div class="action-item-desc">
+                        Списки ГОСТов, название и изменение.
+                    </div>
+                    <a asp-controller="Gost" asp-action="Index" class="btn btn-outline-primary">
+                        ГОСТ
+                    </a>
+                </li>
+
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <li class="action-item">
+                        <div class="action-item-title text-danger">Управление пользователями</div>
+                        <div class="action-item-desc">
+                            Просмотр списка пользователей, назначение ролей и управление доступом.
+                        </div>
+                        <a asp-controller="Admin" asp-action="Users" class="btn btn-danger">
+                            Перейти к управлению пользователями
+                        </a>
+                    </li>
+                }
+            </ul>
+        }
+
+    </div>
+</div>

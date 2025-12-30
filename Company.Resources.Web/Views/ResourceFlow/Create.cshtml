@@ -1,0 +1,53 @@
+﻿@model Company.Resources.Core.DTO.CreateResourceFlowDto
+
+@{
+    ViewData["Title"] = "Добавить Движение Ресурса";
+    var resources = (IEnumerable<Company.Resources.Core.DTO.ResourceDto>)ViewBag.Resources;
+}
+
+<h2>Добавить движение ресурса</h2>
+
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+        <label class="form-label">Ресурс</label>
+        <select asp-for="ResourceId" class="form-select">
+            <option value="">-- выберите ресурс --</option>
+            @foreach (var r in resources)
+            {
+                <option value="@r.ResourceId">@r.Name</option>
+            }
+        </select>
+        <span asp-validation-for="ResourceId" class="text-danger"></span>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Year" class="form-label">Год</label>
+            <input asp-for="Year" class="form-control" />
+            <span asp-validation-for="Year" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="Quarter" class="form-label">Квартал</label>
+            <input asp-for="Quarter" class="form-control" />
+            <span asp-validation-for="Quarter" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DeliveredQty" class="form-label">Доставленное Количество</label>
+        <input asp-for="DeliveredQty" class="form-control" />
+        <span asp-validation-for="DeliveredQty" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="UsedQty" class="form-label">Использованное Количество</label>
+        <input asp-for="UsedQty" class="form-control" />
+        <span asp-validation-for="UsedQty" class="text-danger"></span>
+    </div>
+
+    <button class="btn btn-primary">Создать</button>
+    <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+
+</form>

@@ -1,0 +1,22 @@
+﻿@model Company.Resources.Core.DTO.GostDto
+
+@{
+    ViewData["Title"] = "Удалить ГОСТ";
+}
+
+<h1>Удалить ГОСТ</h1>
+
+<div class="alert alert-danger">
+    Вы уверены, что хотите удалить этот ГОСТ?
+</div>
+
+<div class="card p-3">
+    <p><strong>ID:</strong> @Model.GostId</p>
+    <p><strong>Название:</strong> @Model.Name</p>
+</div>
+
+<form asp-action="Delete" method="post" class="mt-3">
+    <input type="hidden" asp-for="GostId" />
+    <button type="submit" class="btn btn-danger">Удалить</button>
+    <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+</form>

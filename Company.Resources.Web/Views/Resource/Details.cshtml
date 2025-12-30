@@ -1,0 +1,22 @@
+﻿@model Company.Resources.Core.DTO.ResourceDto
+
+@{
+    ViewData["Title"] = "Детали";
+}
+<style>
+    h1 {
+        text-align: center;
+    }
+</style>
+<hr>
+<h1>Детали ресурса</h1>
+<hr>
+<div class="card p-3">
+    <p><strong>Наименование:</strong> @Model.Name</p>
+    <p><strong>ГОСТ:</strong> @Model.GostName</p>
+    <p><strong>Характеристики:</strong> @Model.Characteristics</p>
+    <p><strong>Ед. изм.:</strong> @Model.Unit</p>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.ResourceId" class="btn btn-primary mt-3">Редактировать</a>
+<a asp-action="Index" class="btn btn-secondary mt-3">Назад</a>

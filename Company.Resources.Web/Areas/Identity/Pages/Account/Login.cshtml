@@ -1,0 +1,75 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Вход";
+}
+
+<style>
+    .center-horizontal {
+        display: flex;
+        justify-content: center;
+        padding-top: 40px; 
+        padding-bottom: 40px;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 420px;
+    }
+</style>
+
+<div class="center-horizontal">
+    <div class="card shadow-sm p-4 login-card">
+
+        <h1 class="text-center mb-3">@ViewData["Title"]</h1>
+        <hr />
+
+        <form id="account" method="post">
+            <h4 class="text-center mb-3">Используйте свою учетную запись для входа</h4>
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Email" class="form-control"
+                       autocomplete="username" aria-required="true"
+                       placeholder="name@example.com" />
+                <label asp-for="Input.Email" class="form-label">Email</label>
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Password" class="form-control"
+                       autocomplete="current-password" aria-required="true"
+                       placeholder="password" />
+                <label asp-for="Input.Password" class="form-label">Пароль</label>
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+
+            <div class="form-check mb-3">
+                <input asp-for="Input.RememberMe" class="form-check-input" />
+                <label asp-for="Input.RememberMe" class="form-check-label">
+                    @Html.DisplayNameFor(m => m.Input.RememberMe)
+                </label>
+            </div>
+
+            <button id="login-submit" type="submit"
+                    class="w-100 btn btn-lg btn-primary mb-3">
+                Войти
+            </button>
+
+            <div class="text-center">
+                <p class="mb-1">
+                    <a id="forgot-password" asp-page="./ForgotPassword">Забыли пароль?</a>
+                </p>
+                <p>
+                    <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Зарегистрироваться</a>
+                </p>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

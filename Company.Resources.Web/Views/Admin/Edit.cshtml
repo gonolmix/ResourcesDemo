@@ -1,0 +1,38 @@
+﻿@using Company.Resources.Core.DTO
+@model EditUserDto
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>UserName</label>
+        <input asp-for="UserName" class="form-control" />
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="EmailConfirmed" class="form-check-input" />
+        <label class="form-check-label">Email подтверждён</label>
+    </div>
+
+    <hr />
+    <label>Роли</label>
+    @foreach (var role in Model.AllRoles)
+    {
+        <div class="form-check">
+            <input type="checkbox"
+                   name="Roles"
+                   value="@role"
+                   class="form-check-input"
+                   checked="@Model.Roles.Contains(role)" />
+            <label class="form-check-label">@role</label>
+        </div>
+    }
+
+    <button class="btn btn-primary mt-3">Сохранить</button>
+</form>
+

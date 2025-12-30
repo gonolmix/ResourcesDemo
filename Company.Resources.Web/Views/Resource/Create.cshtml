@@ -1,0 +1,47 @@
+﻿@model Company.Resources.Core.DTO.CreateResourceDto
+
+@{
+    ViewData["Title"] = "Создать ресурс";
+}
+<style>
+    h1 {
+        text-align: center;
+    }
+</style>
+<hr>
+<h1>Добавить Ресурс</h1>
+<hr>
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label>Наименование</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>ГОСТ</label>
+        <select asp-for="GostId" class="form-control">
+            <option value="">-- выберите ГОСТ --</option>
+            @foreach (var g in (IEnumerable<Company.Resources.Core.DTO.GostDto>)ViewBag.Gosts)
+            {
+                <option value="@g.GostId">@g.Name</option>
+            }
+        </select>
+        <span asp-validation-for="GostId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Характеристики</label>
+        <input asp-for="Characteristics" class="form-control" />
+        <span asp-validation-for="Characteristics" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Ед. изм.</label>
+        <input asp-for="Unit" class="form-control" />
+        <span asp-validation-for="Unit" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Создать</button>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Назад</a>
+</form>
