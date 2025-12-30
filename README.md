@@ -1,6 +1,6 @@
 # Company Resources Management
 
-![Build Status](https://github.com/gonolmix/ResourcesDemo/actions/workflows/build-and-test.yml/badge.svg?branch=master)
+[![Build Status](https://github.com/gonolmix/ResourcesDemo/actions/workflows/build-and-test.yml/badge.svg)](https://github.com/gonolmix/ResourcesDemo/actions/workflows/build-and-test.yml)
 
 Веб-приложение для управления ресурсами компании, реализованное с использованием
 **ASP.NET Core (.NET 9)** и архитектурного подхода **Clean Architecture**.
